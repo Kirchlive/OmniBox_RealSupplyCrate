@@ -1,0 +1,56 @@
+20.12.2026 | Lua 5.1 (lupa.lua51) | WoW-API simuliert
+
+Mit AccountLink 0.2.0-beta.1 (Core, Wire und Domains aus dem bereitgestellten Archiv)
+OK 01  zero state, reference never seeds samples, no outbound messages
+OK 02  duplicate events and slots, unknown item, consume before close
+OK 03  partial loot across reload, continue with subset
+OK 04  cancel and immediate reopen, delayed bag update
+OK 05  stack of two, rate vs quantity, currency, optional prices
+OK 06  ignore unrelated NPC, mixed item sources and incomplete links
+OK 07  no GUID requires bag hook AND fromItem, plus consumption
+OK 08  consumption before ready, empty opened event
+OK 09  moving a crate and stale use do not count
+OK 10  switch character and restart session
+OK 11  reject malformed fields, duplicate items, impossible totals and wrong era
+OK 12  OR1 round trip, stale and conflicting snapshots, no relay
+OK 13  multi-packet guild delivery, late packets, opt-out and no echo
+OK 14  ignore contradictory copies across channels
+OK 15  transport capacity fails closed, local data unaffected
+OK 16  UI in DE and EN, scroll, filter, scopes, details, copy and import
+OK 17  real AccountLink Domains.lua, bilateral consent, update, retraction, dedup
+OK 18  1000 simulated openings and 1000 distinct sources
+OK 19  trace has elapsed times and counts, never identity or GUIDs
+OK 20  no ghost duplicate after close, no new bag decrement
+OK 21  late item link resolved at opened and mixed unknown item type
+OK 22  guild fragments cannot continue after consent is withdrawn
+PASS 22 scenarios 1240 comparisons
+
+Ohne AccountLink
+OK 01  zero state, reference never seeds samples, no outbound messages
+OK 02  duplicate events and slots, unknown item, consume before close
+OK 03  partial loot across reload, continue with subset
+OK 04  cancel and immediate reopen, delayed bag update
+OK 05  stack of two, rate vs quantity, currency, optional prices
+OK 06  ignore unrelated NPC, mixed item sources and incomplete links
+OK 07  no GUID requires bag hook AND fromItem, plus consumption
+OK 08  consumption before ready, empty opened event
+OK 09  moving a crate and stale use do not count
+OK 10  switch character and restart session
+OK 11  reject malformed fields, duplicate items, impossible totals and wrong era
+OK 12  OR1 round trip, stale and conflicting snapshots, no relay
+OK 13  multi-packet guild delivery, late packets, opt-out and no echo
+OK 14  ignore contradictory copies across channels
+OK 15  transport capacity fails closed, local data unaffected
+OK 16  UI in DE and EN, scroll, filter, scopes, details, copy and import
+OK 17  1000 simulated openings and 1000 distinct sources
+OK 18  trace has elapsed times and counts, never identity or GUIDs
+OK 19  no ghost duplicate after close, no new bag decrement
+OK 20  late item link resolved at opened and mixed unknown item type
+OK 21  guild fragments cannot continue after consent is withdrawn
+PASS 21 scenarios 1225 comparisons
+
+Interaktive Recherche in Chromium
+OR1 aus Lua importiert, alten Stand verworfen, mehrere Quellen zusammengeführt.
+Sicherung zurückgelesen, CSV und Filter geprüft. Breiten 320, 390, 768, 1280 px.
+
+Offen für den Live-Test sind WoW, tatsächliche Beuteereignisse, UI, Battle.net und der Gildenkanal.

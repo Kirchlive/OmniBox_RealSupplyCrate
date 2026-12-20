@@ -1,0 +1,20 @@
+## Interface: 16001
+## Title: |cff7dcfffOmniBox|r RealSupplyCrate
+## Version: 0.1.0-beta.1
+## Notes: Track Damaged Undermine Supply Crates, item yields and community statistics. /orsc
+## Notes-deDE: Beute aus beschädigten Vorratskisten, Trefferquoten und gemeinsame Statistik. /orsc
+## Author: Kirchlive
+## Category: Inventory
+## Category-deDE: Inventar
+## IconTexture: 132763
+## OptionalDeps: Toolbox, OmniBox_AccountLink, Auctionator
+## SavedVariables: OmniBoxRealSupplyCrateDB
+## AddonCompartmentFunc: OmniBoxRealSupplyCrate_Toggle
+
+Core.lua
+Snapshot.lua
+Network.lua
+Loot.lua
+Grid.lua
+Panel.lua
+Main.lua

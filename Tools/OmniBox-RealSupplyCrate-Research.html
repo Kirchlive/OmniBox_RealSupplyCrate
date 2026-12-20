@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data:;connect-src 'none';base-uri 'none';form-action 'none'">
+<title>OmniBox RealSupplyCrate · Forschung & Community</title>
+<style>
+:root{--ink:#eef2f6;--mid:#b3bdc8;--accent:#7dcfff;--gold:#e5c187;--bg:#101216;--surface:#181c22;--line:#303640}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
+html{scroll-padding-top:18px}main,header,footer{max-width:1072px;margin:auto;padding:0 36px}
+header{display:flex;align-items:center;justify-content:space-between;padding-top:22px;padding-bottom:22px;border-bottom:1px solid var(--line);font-size:14px}
+header b, a{color:var(--accent)}a{text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:white}header div{font-weight:550;font-size:17px}
+nav{display:flex;gap:24px}nav a{text-decoration:none;color:var(--mid)}
+.hero{display:grid;grid-template-columns:1fr 200px;gap:22px;align-items:center;padding:46px 0 30px}
+.kicker,small{font-size:12px;letter-spacing:1.55px;font-weight:650;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3{line-height:1.2;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(35px,5vw,58px);margin:14px 0 12px;max-width:750px}
+.hero p{max-width:680px;color:var(--mid);margin-bottom:0;font-size:17px}
+.hero svg{width:100%;height:auto}.tools{border:1px solid var(--line);border-radius:11px;background:var(--surface);padding:24px 26px}
+.field{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+button,input,textarea,select{font:inherit;font-size:14px;color:var(--ink);background:#101318;padding:9px 14px;border:1px solid #444d58;border-radius:6px;max-width:100%}
+button,select{cursor:pointer}button:disabled{opacity:.55;cursor:default}
+button:hover:not(:disabled),button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+button.primary{background:var(--accent);color:#091725;font-weight:700;border-color:transparent}
+button.primary:hover:not(:disabled){background:#b4e3ff;color:#0b0f13}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#code{width:100%;display:block;min-height:110px;margin:12px 0;font:13px/1.5 monospace;resize:vertical}
+#status{margin-top:5px;color:var(--gold);font-size:14px}
+.group{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:23px 0 18px;padding:20px 0 16px;border-block:1px solid var(--line);gap:10px}
+.stats span{font-size:13px;color:var(--mid);display:block}.stats b{font-size:clamp(23px,3vw,32px);font-weight:600;letter-spacing:-.04em;line-height:1.4}
+.stats div:first-child b{color:var(--accent)}
+.tools p{margin:14px 0 4px;color:var(--mid);font-size:14px}
+#upload{padding-top:16px}#chart{max-height:390px;overflow:auto}
+.scroll{overflow:auto}table{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums;line-height:1.5}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mid);font-size:13px;font-weight:550}
+#table{white-space:nowrap}#table td:not(:first-child),#table th:not(:first-child){text-align:right}
+#table th:first-child,#table td:first-child{padding-left:0}#table thead{position:sticky;top:0;background:var(--surface)}
+#table td span{font-size:12px;color:var(--mid);margin-left:8px}
+#table .bar{display:inline-block;width:clamp(70px,12vw,165px);background:#303644;vertical-align:middle;border-radius:2px;height:7px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+#empty{margin:16px 0 4px;color:var(--gold)}
+article{max-width:870px;margin:0 auto}
+article p,article li{color:#d0d7df}article p{margin:16px 0}article strong,article th{color:var(--ink)}
+article li{padding-left:6px;margin-bottom:10px}article li::marker{color:var(--accent)}
+article h2{margin-top:48px;padding-top:28px;border-top:1px solid var(--line);font-size:29px}
+article h3{margin:30px 0 14px;font-size:22px;color:var(--gold)}
+article th{background:var(--surface);white-space:nowrap}article table{min-width:500px}
+article td:first-child{font-weight:600}article .scroll{margin:22px 0}code{color:var(--accent)}
+footer{margin-top:56px;padding-block:22px 38px;border-top:1px solid var(--line);font-size:13px;color:var(--mid)}
+[hidden]{display:none!important}
+@media(max-width:720px){main,header,footer{padding-inline:16px}header{flex-wrap:wrap;gap:12px}nav{gap:16px}.hero{grid-template-columns:minmax(0,1fr);padding-block:26px}.hero svg{display:none}.tools{padding:15px}.stats{grid-template-columns:1fr 1fr}.group{gap:5px}button{padding:8px 10px}.field>*{max-width:100%}article h2{font-size:24px}.kicker{font-size:10px}article li{padding:0}article ol,article ul{padding-left:24px}}
+@media print{body{background:white;color:#111;font-size:10pt}*{color:#151515!important}header,footer,.tools,.hero svg{display:none}main,article{max-width:none;padding:0}.hero{display:block;padding:0}h1{font-size:25pt}article h2{margin-top:12pt;padding-top:9pt;font-size:17pt}article h3{font-size:13pt}h1,h2,h3{break-after:avoid}.scroll{overflow:visible}table{font-size:9pt}article th{background:#eee}tr{break-inside:avoid}p{orphans:3;widows:3}}
+</style>
+<body id="top">
+<header><div><b>OmniBox</b> &nbsp;RealSupplyCrate</div><nav><a href="#analyse">Auswertung</a><a href="#studie">Recherche</a><a href="#methodik">Methodik</a></nav></header>
+<main>
+<section class="hero">
+<div><div class="kicker">WoW Forever &nbsp; / &nbsp; 20. Dezember 2026</div>
+<h1>Was steckt in der<br>Undermine-Kiste?</h1>
+<p>Eine Damaged Undermine Supply Crate kostet fünf Tarnished Undermine Reals. Vergleiche die veröffentlichte Serie mit den Funden deiner Community.</p></div>
+<svg viewBox="0 0 220 205" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="112" cy="176" rx="93" ry="15" fill="#080a0e"/>
+<g stroke="#3d5264" stroke-width="1"><circle cx="112" cy="95" r="85" stroke-dasharray="2 7"/><path d="M111 2v12m-5-6h10M14 90h12m-6-6v12m169-60h18m-9-9v18" stroke="#7dcfff"/></g>
+<g stroke="#e0b26e" stroke-width="2.4"><path d="m35 70 86-36 66 29-86 39Z" fill="#78512e"/><path d="m35 70 66 32v74l-66-34Z" fill="#50341f"/><path d="m101 102 86-39v75l-86 38Z" fill="#30241c"/>
+<path d="m36 90 65 32 86-39M36 129l65 32 86-38M51 79l1 70m33-54v72m30-71v73m58-99v74M50 95l36 57m-34-17 33-22m32 4 54 12m-54 21 55-58M52 77l86-36M85 94l86-38" stroke-width="3.6"/></g>
+<g fill="#283644" stroke="#95d7fc" stroke-width="2"><path d="M30 66 101 99l91-40v13l-91 41-71-34Z"/><path d="m29 131 72 35 91-40v14l-91 41-72-36Z"/><path d="m130 90 29-13v27l-14 14-15-5Z"/></g><path d="m145 92 5 5-6 10-5-5Z" fill="#fed186"/>
+</svg></section>
+<section class="tools" id="analyse">
+<div class="field"><div class="group"><button id="sample" aria-pressed="true">Studie · 21 Kisten</button><button id="own" aria-pressed="false">Community</button></div><button id="load" class="primary">OR1-Codes einlesen</button></div>
+<div id="upload" hidden><label for="code">Pro Zeile einen vollständigen Code aus <code>/orsc export</code> einfügen.</label>
+<textarea spellcheck="false" id="code" placeholder="OR1:…" maxlength="12000000"></textarea>
+<div class="group"><button id="read" class="primary">Übernehmen</button><button id="fileOpen">Textdatei laden</button><input id="file" type="file" accept=".txt,.orsc" hidden><button id="backup">Bestand sichern</button><button id="close">Schließen</button></div>
+<p>Die Daten bleiben bis zum Schließen oder Neuladen in diesem Tab. Sichere den Bestand vorher als Textdatei. Sie enthält alle eingelesenen Quellenkennungen und Summen. Bewahre sie privat auf. Es gibt keinen Upload.</p></div>
+<div id="status" role="status"></div><div class="stats" id="metrics"></div>
+<div class="field">
+<div class="group"><input id="filter" type="search" aria-label="Suche nach Item oder ID" placeholder="Material oder Item-ID">
+<select id="type" hidden aria-label="Kisten-ID"><option value="">Beide Kisten-IDs</option><option value="A">272151</option><option value="B">293714</option></select>
+<select id="sort" aria-label="Sortierung"><option value="q">Stückzahl</option><option value="h">Treffer</option><option value="name">Name</option></select></div>
+<button id="csv">CSV speichern</button></div>
+<p id="caption"></p><div class="scroll" id="chart"><table id="table"></table><div id="empty" hidden></div></div><p id="footnote"></p>
+</section>
+<article id="studie">
+<h2>01 · Wann sich der Kauf lohnt</h2>
+<p><strong>Eine Kiste kostet fünf Reals.</strong> Bei 165 Reals passen rechnerisch 33 Käufe in den maximalen Währungsbestand. Wer 125 Reals für ein Schmuckstück zurücklegen möchte, hat beim Erreichen des Limits noch 40 Reals für acht Kisten frei. Wer bereits alle gewünschten Ausrüstungsteile hat, kann den gesamten Überschuss mit den lokalen Auktionshauspreisen bewerten. Der tatsächliche Verkaufserlös hängt unter anderem von Gebühren, Nachfrage und erfolglosen Auktionen ab.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Entscheidung</th>
+<th style="text-align:right">Reals</th>
+<th style="text-align:right">Gegenwert in Kisten</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Einzelne Kiste</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>Klassenrelikt</td>
+<td style="text-align:right">50</td>
+<td style="text-align:right">10</td>
+</tr>
+<tr>
+<td>Ring oder Umhang</td>
+<td style="text-align:right">75</td>
+<td style="text-align:right">15</td>
+</tr>
+<tr>
+<td>Gürtel</td>
+<td style="text-align:right">100</td>
+<td style="text-align:right">20</td>
+</tr>
+<tr>
+<td>Schmuckstück</td>
+<td style="text-align:right">125</td>
+<td style="text-align:right">25</td>
+</tr>
+<tr>
+<td>Maximaler Vorrat</td>
+<td style="text-align:right">165</td>
+<td style="text-align:right">33</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Einkauf.</strong> Pix Xizzix steht in Beutebucht im Schlingendorntal bei ungefähr 28,4 / 75,8. Der <a href="https://1mw.io/en/world/undermine-items">1MW-Händlerscan</a> vom 2. Dezember belegt den Preis und die Obergrenze. <a href="https://www.method.gg/wow-forever/tarnished-undermine-reals-in-wow-forever-how-to-farm-them-and-all-items">Method</a> und das <a href="https://wowfwiki.com/wiki/Tarnished_Undermine_Real">Forever-Wiki</a> bestätigen die Einordnung. Die Tabelle stellt ausgewählte Alternativen gegenüber. Für den Kontostand fragt das Add-on die Währungs-ID <code>3469</code> im Client ab. Im Spiel gemeldete Werte haben Vorrang.</p>
+<p><strong>Beschaffung.</strong> Berechtigte Dungeonbosse geben dem Charakter in der Regel einmal pro Tag Reals. Ein erneuter Instanzreset erneuert den Währungsanspruch desselben Bosses nicht. <a href="https://www.wowhead.com/forever/guide/currency/tarnished-undermine-real-overview">Wowhead</a> nennt Dungeons ab Stufe 52 und das Muster ein Real für reguläre Bosse und drei für Endbosse. Method spricht von meist Stufe 55 oder höher bei Bossen und dokumentiert Abweichungen. Die Angaben beziehen sich auf unterschiedliche Bezugsgrößen und taugen nicht als feste Filter. <a href="https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-18-2026/2403040">Blizzard</a> ergänzte zum Beispiel Snowtalon, Cinder, Bolt und Vitrix in Shaper’s Terrace. Die wöchentliche Undermine Satchel ist ein eigener Behälter. Ihr Inhalt zählt hier nicht.</p>
+<h2>02 · Welche Kiste zählt</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Objekt</th>
+<th style="text-align:right">Kennung</th>
+<th>Beleg und Behandlung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.wowhead.com/forever/item=272151/damaged-undermine-supply-crate">Damaged Undermine Supply Crate</a></td>
+<td style="text-align:right">272151</td>
+<td>Forever-Datensatz mit älteren Spielerberichten. Eigener Zähler A.</td>
+</tr>
+<tr>
+<td><a href="https://www.wowhead.com/forever/item=293714/damaged-undermine-supply-crate">Damaged Undermine Supply Crate</a></td>
+<td style="text-align:right">293714</td>
+<td>Gleichnamiger Forever-Datensatz, in der neueren Wowhead-Auswertung verlinkt. Eigener Zähler B.</td>
+</tr>
+<tr>
+<td>Tarnished Undermine Real</td>
+<td style="text-align:right">3469</td>
+<td>Währungsbestand und gemeldete Obergrenze. Keine Ableitung von Öffnungen aus einem Währungsabgang.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Beide Item-IDs stehen auch in der geprüften Version von <a href="https://www.curseforge.com/wow/addons/forrealsforreals/files/10368255">forRealsforReals</a>. Die Quellen belegen keinen vollständigen Wechseltermin und keine identischen Beutetabellen. Deshalb bleiben ID und Datenperiode getrennte Merkmale. Für die erste Live-Serie empfiehlt sich eine Auswertung pro ID. Ein vor dem Hotfix gekaufter Behälter könnte abweichen. Ob der Server beim Kauf oder beim Öffnen würfelt, ist mit den vorliegenden Daten offen.</p>
+<h3>Zäsur am 11. Dezember 2026</h3>
+<p><a href="https://us.forums.blizzard.com/en/wow/t/adjustments-to-consumables-are-now-live-december-11/2447585">Blizzards Änderungsankündigung</a> und der <a href="https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-18-2026/2403040/24">datierte Hotfix-Eintrag</a> beschreiben größere Materialmengen, eine stärkere Gewichtung gefragter Raidkräuter und eine höhere Chance auf seltenes Bonusmaterial. Gleichzeitig wurden mehrere Verbrauchsrezepte günstiger. Mehr Kräuter pro Kiste und ein geringerer Bedarf pro Rezept können sich gleichzeitig auf den Marktpreis auswirken. Eine Hochrechnung mit alten Preisen wäre entsprechend unsicher.</p>
+<ul>
+<li><strong>Neu ausdrücklich genannt</strong> sind <a href="https://www.wowhead.com/forever/item=20520/dark-rune">Dark Rune, 20520</a> und <a href="https://www.wowhead.com/forever/item=248822/death-lotus">Death Lotus, 248822</a>. Die <a href="https://db.icy-veins.com/wow-forever/items/248822">zweite Itemdatenbank</a> bestätigt die ID des Death Lotus. Black Lotus ist ein eigener Gegenstand.</li>
+<li><strong>Entfernt</strong> wurden Raw Winter Squid (13755), Stonescale Eel (13422), Devilsaur Leather (15417) und Huge Emerald (12364). Ein aktueller bestätigter Fund bleibt im Protokoll und ist Anlass, ID, Zeitpunkt und Clientbuild zu prüfen.</li>
+<li><strong>Weitere Kandidaten</strong> sind Mountain Silversage (13465), Essence of Fire (7078), Arcane Crystal (12363) und Essence of Air (7082). Hinweise liefern ältere Berichte zum ersten Datensatz und der Katalog in <a href="https://www.curseforge.com/wow/addons/xers-forever-real-reminder/files/10229400">xeR’s Forever Real Reminder 1.2.0</a>. Für diese vier fehlen uns in der ausgewerteten neueren Serie Einzelfunde.</li>
+<li><strong>Offen</strong> bleiben die tatsächlichen Gewichte, die Anzahl interner Würfe, eine etwaige Unabhängigkeit der Bonuswürfe und die vollständige Liste aller möglichen Gegenstände. Die offiziellen Texte geben keine belastbaren Prozentwerte vor.</li>
+</ul>
+<h2>03 · Was 21 veröffentlichte Öffnungen zeigen</h2>
+<p><a href="https://www.wowhead.com/news/undermine-supply-crates-now-drop-more-valuable-rewards-384201">Wowhead veröffentlichte nach dem Hotfix eine Serie von 21 Kisten</a>. Sie entspricht rechnerisch 105 Reals. Die folgende Tabelle ordnet den Mengen die Forever-Item-IDs zu. Die beiden rechten Spalten sind aus den Gesamtmengen berechnete Mittelwerte. Jede Zeile erfasst <strong>Stückzahlen</strong>. Einzelne Kisten können denselben Gegenstand mehrfach enthalten.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Material</th>
+<th style="text-align:right">ID</th>
+<th style="text-align:right">Stück</th>
+<th style="text-align:right">Stück je Kiste</th>
+<th style="text-align:right">Stück je Real</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.wowhead.com/forever/item=13468">Black Lotus</a></td>
+<td style="text-align:right">13468</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">0,143</td>
+<td style="text-align:right">0,029</td>
+</tr>
+<tr>
+<td><a href="https://www.wowhead.com/forever/item=14344">Large Brilliant Shard</a></td>
+<td style="text-align:right">14344</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">0,667</td>
+<td style="text-align:right">0,133</td>
+</tr>
+<tr>
+<td><a href="https://www.wowhead.com/forever/item=20520">Dark Rune</a></td>
+<td style="text-align:right">20520</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">0,429</td>
+<td style="text-align:right">0,086</td>
+</tr>
+<tr>
+<td><a href="https://www.wowhead.com/forever/item=8836">Arthas' Tears</a></td>
+<td style="text-align:right">8836</td>
+<td style="text-align:right">21*</td>
+<td style="text-align:right">1,000</td>
+<td style="text-align:right">0,200</td>
+</tr>
+<tr>
+<td><a href="https://www.wowhead.com/forever/item=8845">Ghost Mushroom</a></td>
+<td style="text-align:right">8845</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">0,524</td>
+<td style="text-align:right">0,105</td>
+</tr>
+<tr>
+<td><a href="https://www.wowhead.com/forever/item=16203">Greater Eternal Essence</a></td>
+<td style="text-align:right">16203</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0,095</td>
+<td style="text-align:right">0,019</td>
+</tr>
+<tr>
+<td><a href="https://www.wowhead.com/forever/item=13463">Dreamfoil</a></td>
+<td style="text-align:right">13463</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">0,476</td>
+<td style="text-align:right">0,095</td>
+</tr>
+<tr>
+<td><a href="https://www.wowhead.com/forever/item=12811">Righteous Orb</a></td>
+<td style="text-align:right">12811</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0,048</td>
+<td style="text-align:right">0,010</td>
+</tr>
+<tr>
+<td><a href="https://www.wowhead.com/forever/item=7080">Essence of Water</a></td>
+<td style="text-align:right">7080</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0,048</td>
+<td style="text-align:right">0,010</td>
+</tr>
+<tr>
+<td><a href="https://www.wowhead.com/forever/item=8846">Gromsblood</a></td>
+<td style="text-align:right">8846</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">0,238</td>
+<td style="text-align:right">0,048</td>
+</tr>
+<tr>
+<td><a href="https://www.wowhead.com/forever/item=8838">Sungrass</a></td>
+<td style="text-align:right">8838</td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">0,619</td>
+<td style="text-align:right">0,124</td>
+</tr>
+<tr>
+<td><a href="https://www.wowhead.com/forever/item=13467">Icecap</a></td>
+<td style="text-align:right">13467</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">0,571</td>
+<td style="text-align:right">0,114</td>
+</tr>
+<tr>
+<td><a href="https://www.wowhead.com/forever/item=13464">Golden Sansam</a></td>
+<td style="text-align:right">13464</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">0,667</td>
+<td style="text-align:right">0,133</td>
+</tr>
+<tr>
+<td><a href="https://www.wowhead.com/forever/item=12820">Winterfall Firewater</a></td>
+<td style="text-align:right">12820</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">0,143</td>
+<td style="text-align:right">0,029</td>
+</tr>
+<tr>
+<td><a href="https://www.wowhead.com/forever/item=8839">Blindweed</a></td>
+<td style="text-align:right">8839</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">0,238</td>
+<td style="text-align:right">0,048</td>
+</tr>
+<tr>
+<td><a href="https://www.wowhead.com/forever/item=13466">Plaguebloom</a></td>
+<td style="text-align:right">13466</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">0,571</td>
+<td style="text-align:right">0,114</td>
+</tr>
+<tr>
+<td><a href="https://www.wowhead.com/forever/item=10620">Thorium Ore</a></td>
+<td style="text-align:right">10620</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">0,333</td>
+<td style="text-align:right">0,067</td>
+</tr>
+</tbody>
+</table></div>
+<p>* Die Ursprungsliste nennt Arthas’ Tears zweimal, mit 15 und 6 Stück. Die Tabelle folgt der Addition von <a href="https://www.almostgaming.com/forever/undermine-supply-crates-guide/">Almost Gaming</a>. Diese Seite wertet dieselben 21 Kisten aus. Sie erhöht die Stichprobe daher nicht. Mit beiden Zeilen ergeben sich <strong>143 Stück aus 17 Arten</strong>, im Mittel 6,81 pro Kiste. Ohne die zweite Zeile wären es 137 Stück und 6,52 pro Kiste. Der ursprüngliche Grund für die Doppelzeile bleibt offen.</p>
+<p><strong>Was sich ableiten lässt.</strong> Aus neun Dark Runes ergibt sich ein Mittel von 0,429 Stück je Kiste. Ohne Einzelprotokoll können diese neun Stück aus mindestens einer und höchstens neun Kisten stammen. Die mögliche beobachtete Trefferquote reicht folglich von 4,76 bis 42,86 Prozent. Für drei Black Lotus reicht sie von 4,76 bis 14,29 Prozent. Eine einzelne Righteous Orb bedeutet genau eine Trefferkiste in dieser Serie. Ein Death Lotus ist in der Liste nicht ausgewiesen. Das ist bei einer kleinen Serie mit Blizzards Ankündigung vereinbar.</p>
+<p><strong>Wert der Serie.</strong> Almost Gaming beziffert die Serie auf 134 Gold und 48 Silber. Das entspräche 6,40 Gold je Kiste und 1,28 Gold je Real. Die dort auf Silber angegebenen Einzelwerte summieren sich auf 134 Gold und 42 Silber. Die Differenz von sechs Silber könnte durch Rundung entstehen. Eine exakte Abrechnung ist damit nicht möglich. Allein Black Lotus und Large Brilliant Shard liefern mit zusammen 64 Gold und 23 Silber ungefähr 48 Prozent des veröffentlichten Gesamtwerts. Eine Serie mit wenigen seltenen Treffern kann deutlich darunter liegen.</p>
+<h3>Warum ältere Daten separat bleiben</h3>
+<p>Ein Kommentar zum Datensatz 272151 meldet 28 Kisten und nennt unter anderem Huge Emerald und Stonescale Eel. Beide passen zum früheren Pool. Das Datum der Erzeugung dieser Gegenstände ist nicht gesichert. Ohne verlässliche Zuordnung würde eine gemeinsame Auswertung die Trefferquote der neu hinzugekommenen Gegenstände verzerren. Auch Tabellen aus Season of Discovery, Daten anderer Spielversionen und rein rechnerische Simulationen bleiben aus den Messwerten heraus.</p>
+<h2 id="methodik">04 · Was eine verlässliche Statistik braucht</h2>
+<p>Für jede bestätigte Öffnung erhält jedes Item höchstens einen Treffer. Die Menge addiert alle passenden Beuteplätze derselben Kiste. Enthält eine Kiste zwei Stapel mit je drei Runen und die nächste keine, zeigt die Statistik einen Treffer aus zwei Kisten, sechs Stück gesamt, drei Stück pro Kiste und sechs pro Fund. Verschiedene Gegenstände können zusammen auftreten. Die Prozentwerte verschiedener Zeilen dürfen sich daher auf mehr als 100 Prozent summieren.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Kennzahl</th>
+<th>Berechnung</th>
+<th>Nutzung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trefferquote</td>
+<td>Kisten mit mindestens einem Fund geteilt durch alle gewählten Kisten</td>
+<td>Wie oft sehe ich das Item?</td>
+</tr>
+<tr>
+<td>Stück je Treffer</td>
+<td>Stückzahl geteilt durch Treffer</td>
+<td>Welche Menge liegt in einer Trefferkiste?</td>
+</tr>
+<tr>
+<td>Stück je Kiste</td>
+<td>Stückzahl geteilt durch alle Kisten</td>
+<td>Erwartungswert für die nächste Serie</td>
+</tr>
+<tr>
+<td>Stück je Real</td>
+<td>Stückzahl geteilt durch fünfmal die Kistenzahl</td>
+<td>Materialertrag je Währungseinheit</td>
+</tr>
+<tr>
+<td>Spanne</td>
+<td>Kleinste und größte positive Gesamtmenge innerhalb einer Kiste</td>
+<td>Mögliche Stapelgrößen im beobachteten Bestand</td>
+</tr>
+<tr>
+<td>Bewerteter Teil</td>
+<td>Summe aus Stückzahl mal aktuellem lokalen Auctionator-Preis</td>
+<td>Bruttowert der bepreisten Positionen</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Unsicherheit.</strong> Das 95-%-Wilson-Intervall im Add-on beschreibt die statistische Unsicherheit der Trefferquote unter einem Modell unabhängiger Kisten mit gleicher Trefferwahrscheinlichkeit. Als Rechenbeispiel ergibt ein Treffer aus 21 Öffnungen rund 4,8 Prozent mit einem Intervall von etwa 0,8 bis 22,7 Prozent. Bei null Treffern aus 21 ist die Obergrenze noch rund 15,5 Prozent. Ein kurzer Lauf liefert daher wenig Sicherheit über seltene Items. Die Formel folgt der <a href="https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm">NIST-Darstellung von Intervallen für Anteile</a>.</p>
+<p><strong>Wie viele Kisten wären hilfreich?</strong> Für mindestens einen Treffer mit 95 Prozent Wahrscheinlichkeit gilt bei angenommener unabhängiger Rate p die Bedingung 1 − (1 − p)ⁿ ≥ 0,95. Bei hypothetischen 1 Prozent braucht es mindestens 299 Kisten, bei 0,5 Prozent 598 und bei 0,1 Prozent 2.995. Diese Zahlen sind Planungsbeispiele. Sie beschreiben keine veröffentlichten Spielwahrscheinlichkeiten. Auch tausend Öffnungen aus einer Quelle können eine verzerrte Auswahl sein.</p>
+<h3>Vorgehen für eine belastbare Community-Serie</h3>
+<ol>
+<li>Vor dem ersten Test den Bestand der beiden IDs erfassen. Bei alten Vorräten die Herkunft gesondert notieren.</li>
+<li>Fortlaufend auch unspektakuläre Öffnungen erfassen. Wer nur nach einem außergewöhnlichen Fund seinen Stand teilt, verschiebt das Ergebnis zugunsten seltener Beute.</li>
+<li>Je ID die Treffer und Kistenzahlen über alle Quellen summieren. Quoten kleiner und großer Serien mit ihrem jeweiligen Nenner gewichten.</li>
+<li>Bei einem Beute-Hotfix eine neue Periode anlegen. Diese Version verwendet die fest eingestellte Periode 20261211. Ein künftiger Hotfix wird nicht automatisch erkannt. Vor einem Wechsel möglichst exportieren und die Version aktualisieren.</li>
+<li>Gemeinschaftswerte mit dem eigenen Bestand vergleichen. Auffällige Funde anhand der persönlichen Zeile prüfen. Importe nur aus vertrauenswürdigen Quellen übernehmen.</li>
+</ol>
+<h2>05 · Vergleich der Add-ons und technische Folgerungen</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Projekt</th>
+<th>Was es belegt</th>
+<th>Umsetzung in RealSupplyCrate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.curseforge.com/wow/addons/forever-undermine-real-tracker/files/10196481">Forever Undermine Real Tracker</a></td>
+<td>Tagesfortschritt und Händlerpreise</td>
+<td>Währung als Kontext, keine Öffnung aus Boss- oder Kaufereignissen ableiten</td>
+</tr>
+<tr>
+<td><a href="https://www.curseforge.com/wow/addons/xers-forever-real-reminder/files/10229400">xeR’s Forever Real Reminder</a></td>
+<td>Währungskennung, Katalog und Nachpflege des Hotfixes</td>
+<td>Referenzstufen, unbekannte Funde bleiben möglich</td>
+</tr>
+<tr>
+<td><a href="https://www.curseforge.com/wow/addons/forrealsforreals/files/10368255">forRealsforReals 1.3.0</a></td>
+<td>Zwei Kisten-IDs, GUID-Zuordnung, lokaler Auctionator-Cache und Öffnungsverlauf</td>
+<td>Mengen pro Kiste und übertragbare Häufigkeiten, Preise erst bei der Ansicht lokal berechnen</td>
+</tr>
+<tr>
+<td>OmniBox AccountLink 0.2.0-beta.1 aus dem bereitgestellten Archiv</td>
+<td>Oberflächenelemente, optionale Toolbox, versionierte Datenanbieter</td>
+<td>Eigenes Modul RealSupplyCrate.Stats mit getrennten lokalen und empfangenen Daten</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Gültige Beobachtung.</strong> Die Erweiterung ordnet Beute einer erkannten Kiste in der Tasche zu. Sie bevorzugt die Item-GUID der Beutequelle. Fehlt diese, verlangt sie eine kürzliche Benutzung der Kiste und ein vom Client als Gegenstand gemeldetes Beutefenster. Erst die Verringerung des passenden Stapels und des Gesamtbestands dieser ID um je eins bestätigt die Öffnung. Ein abgebrochener Vorgang kann bis zur erneuten Öffnung vorgemerkt bleiben. Fehlende Item-Links, unklare Mischquellen oder verpasste Ereignisse können zu Untererfassung führen. In der Bridge-Diagnose sind dafür separate Zähler vorgesehen.</p>
+<p><strong>Welche Daten geteilt werden.</strong> Jede Installation erzeugt eine beständige Quellenkennung. Übertragen werden kumulierte Summen je Kisten- und Item-ID, Treffer, Stückzahl und Spanne. Ein vollständiger neuer Stand ersetzt den kompatiblen älteren derselben Quelle. Bei widersprüchlichen parallelen Ständen wird die Quelle aus der gemeinsamen Ansicht ausgeschlossen. Der Export enthält ausschließlich eigene Summen. Kein Teilnehmer sendet empfangene Gildenstände weiter. Der Gildenkanal zeigt dem Empfänger technisch den Absender. Die Quellenkennung erlaubt Wiedererkennung und ist keine Anonymitätsgarantie.</p>
+<p><strong>Reichweite.</strong> Spieler können auf demselben Account, über freigegebene AccountLink-Verbindungen, über die aktuelle Gilde und über freiwillige Exportcodes beitragen. Der Umfang hängt von den tatsächlich eingegangenen Daten ab. Es gibt keinen automatischen Zugriff auf sämtliche Spieler des Realms. Spieler mit mehreren Installationen können mehrere Quellen bilden. Kopierte SavedVariables, gleichzeitige Clients desselben Accounts, zurückgespielte Backups oder absichtlich falsche Meldungen gefährden die Zuordnung. Separate Messreihen und regelmäßige Sicherungen helfen bei der Prüfung.</p>
+<p><strong>Stand der Überprüfung.</strong> Die Auswertung nutzt die verlinkten Quellen und die bereitgestellte AccountLink-Version. Die mitgelieferten Lua-Tests simulieren WoW-Ereignisse. Für die Bestätigung von Clientbuild, tatsächlicher Kisten-ID, Kanalzustellung und Verhalten beim automatischen Plündern ist ein Test im Spiel erforderlich.</p>
+
+</article>
+</main><footer class="field"><span>OmniBox RealSupplyCrate &nbsp;·&nbsp; Datenperiode 20261211 &nbsp;·&nbsp; Offline-Auswertung</span><a href="#top">Nach oben ↑</a></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), num=(x,d=0)=>x.toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d});
+const pool={"20520": "Dark Rune", "248822": "Death Lotus", "13468": "Black Lotus", "10620": "Thorium Ore", "14344": "Large Brilliant Shard", "8836": "Arthas' Tears", "12811": "Righteous Orb", "13467": "Icecap", "8838": "Sungrass", "13463": "Dreamfoil", "8839": "Blindweed", "13466": "Plaguebloom", "8845": "Ghost Mushroom", "16203": "Greater Eternal Essence", "8846": "Gromsblood", "13464": "Golden Sansam", "12820": "Winterfall Firewater", "7080": "Essence of Water", "13465": "Mountain Silversage", "7078": "Essence of Fire", "12363": "Arcane Crystal", "7082": "Essence of Air", "13755": "Raw Winter Squid", "13422": "Stonescale Eel", "15417": "Devilsaur Leather", "12364": "Huge Emerald"}, sums={"7080":1,"8836":21,"8838":13,"8839":5,"8845":11,"8846":5,"10620":7,"12811":1,"12820":3,"13463":10,"13464":14,"13466":12,"13467":12,"13468":3,"14344":14,"16203":2,"20520":9};
+const sources=new Map();
+let sample=true, view;
+function check(ok){if(!ok)throw new Error("invalid")}
+function parse(s){
+  check(s.length<11905 && /^OR1:[A-Za-z0-9.,=]+:\d{1,10}$/.test(s));
+  const stop=s.lastIndexOf(":"),body=s.slice(0,stop);
+  let hash=0; for(let i=0;i<body.length;i++)hash=(hash*131+body.charCodeAt(i))%1000000007;
+  check(String(hash)===s.slice(stop+1));
+  const fields=body.slice(4).split(","),p={s,A:{items:{}},B:{items:{}}};
+  check(fields.length<=512);
+  let last="";
+  for(const field of fields){
+    const r=field.match(/^([A-Za-z0-9.]+)=(0|[1-9]\d{0,11})$/);
+    check(r && last<r[1]);const k=last=r[1],v=Number(r[2]);
+    if(k==="A"||k==="B"){check(v<=1000000);p[k].n=v}
+    else if(k==="E"){check(v===20261211);p.era=v}
+    else if(/^S[a-f0-9]{24}$/.test(k)){check(!p.id&&v===1);p.id=k}
+    else {
+      const m=k.match(/^([AB])\.([1-9]\d{0,6})\.([1-9]\d{0,6})\.([1-9]\d{0,10})\.([1-9]\d{0,4})$/);
+      check(m);
+      const b=p[m[1]], id=+m[2],h=+m[3],q=+m[4],lo=+m[5],hi=v;
+      check(!b.items[id] && id!==272151 && id!==293714 && h<=b.n && lo<=hi && hi<=99999 && (h-1)*lo+hi<=q && (h-1)*hi+lo>=q);
+      b.items[id]={h,q,lo,hi};
+    }
+  }
+  for(const b of [p.A,p.B]){
+    const h=Object.values(b.items).reduce((a,x)=>a+x.h,0);
+    check(h>=b.n&&h<=64*b.n);
+  }
+  check(p.id&&p.era&&p.A.n+p.B.n>0);return p;
+}
+function extendsFrom(b,a){
+  for(const k of ["A","B"]){
+    const n=b[k].n-a[k].n;
+    if(n<0||Object.keys(a[k].items).some(i=>!b[k].items[i]))return false;
+    let hits=0;
+    for(const [id,x] of Object.entries(b[k].items)){
+      const old=a[k].items[id], h=x.h-(old?.h||0),q=x.q-(old?.q||0);
+      if(h<0||h>n||q<h*x.lo||q>h*x.hi)return false;
+      if(old){
+        if(x.lo>old.lo||x.hi<old.hi)return false;
+        const low=x.lo<old.lo,high=x.hi>old.hi;
+        if((low||high)&&!h || low&&q>x.lo+(h-1)*x.hi || high&&q<x.hi+(h-1)*x.lo || low&&high&&h<2)return false;
+      }
+      hits+=h;
+    }
+    if(hits<n||hits>64*n)return false;
+  }return true
+}
+function ingest(text){
+  let added=0,same=0,bad=0,conflicts=0;
+  for(const raw of text.split(/\r?\n/)){
+    const s=raw.trim(); if(!s)continue;
+    try{
+      const p=parse(s),old=sources.get(p.id);
+      if(old&&extendsFrom(old,p)){same++;continue}
+      if(old&&!extendsFrom(p,old)){conflicts++;continue}
+      check(old||sources.size<10000);sources.set(p.id,p);added++;
+    }catch{bad++}
+  }
+  $("status").textContent=added+" übernommen · "+same+" gleich oder älter · "+conflicts+" Konflikte · "+bad+" ungültig oder über Limit";
+  if(!bad&&!conflicts)$("code").value="";
+  choose(false);
+}
+function aggregate(){
+  const item={},type=$("type").value;
+  let n=0,src=0;
+  if(sample){
+    for(const [id,q] of Object.entries(sums))item[id]={q};
+    n=21;src=1;
+  } else for(const s of sources.values()){
+    const before=n;
+    for(const k of type?[type]:["A","B"]){
+      n+=s[k].n;
+      for(const [id,x] of Object.entries(s[k].items)){
+        const y=item[id]??={h:0,q:0,lo:Infinity,hi:0};
+        y.h+=x.h;y.q+=x.q;y.lo=Math.min(y.lo,x.lo);y.hi=Math.max(y.hi,x.hi);
+      }
+    }
+    if(n!==before)src++;
+  }
+  return {n,src,rows:Object.entries(item).map(([id,x])=>({...x,id,name:pool[id]||"Item #"+id}))}
+}
+function wilson(h,n){
+  const z=1.95996398454,p=h/n,c=p+z*z/(2*n),d=z*Math.sqrt((p*(1-p)+z*z/(4*n))/n);
+  return [Math.max(0,(c-d)/(1+z*z/n)),Math.min(1,(c+d)/(1+z*z/n))]
+}
+function choose(v){
+  sample=v;
+  $("type").hidden=sample;
+  $("sample").setAttribute("aria-pressed",sample);
+  $("own").setAttribute("aria-pressed",!sample);
+  $("sort").options[1].disabled=sample;
+  if(sample&&$("sort").value==="h")$("sort").value="q";
+  if(sample){$("upload").hidden=true;$("status").textContent=""}
+  render();
+}
+function render(){
+  const {n,src,rows}=view=aggregate(), total=rows.reduce((a,x)=>a+x.q,0);
+  const metrics=[["Kisten",num(n)],["Reals · rechnerisch",num(5*n)],["Stück gesamt",num(total)],["Stück je Kiste",n?num(total/n,2):"–"]];
+  $("metrics").innerHTML=metrics.map(([k,v])=>"<div><span>"+k+"</span><b>"+v+"</b></div>").join("");
+  $("caption").textContent=sample?"Wowhead · 21 Öffnungen nach dem Hotfix. Die Balken zeigen Stückzahlen. Treffer je Kiste wurden nicht veröffentlicht.":num(src)+" aktive Quellen · "+num(rows.length)+" Arten · nur eingelesene OR1-Daten. Die Balken zeigen die Trefferquote.";
+  $("footnote").textContent=sample?"Arthas’ Tears fasst zwei Listenzeilen zusammen. Erläuterung in Abschnitt 03.": "Der CSV-Export enthält die komplette Auswahl der Kisten-ID ohne Quellenkennungen. Die Textsuche ändert nur die Ansicht.";
+  const sort=$("sort").value,q=$("filter").value.trim().toLowerCase();
+  rows.sort((a,b)=>(sort!=="name"&&b[sort]-a[sort])||a.name.localeCompare(b.name,"de"));
+  const max=rows.reduce((m,x)=>Math.max(m,x.q),1);
+  const matches=rows.filter(x=>(x.name+" "+x.id).toLowerCase().includes(q));
+  $("table").innerHTML="<thead><tr><th>Material</th><th>Stück</th>"+(sample?"<th>Menge im Vergleich</th>":"<th>Treffer</th><th>Quote</th><th>95 % Wilson</th><th>Spanne</th>")+"<th>Ø / Kiste</th><th>Ø / Real</th></tr></thead><tbody>"+matches.slice(0,1000).map(x=>{
+    const f=sample?x.q/max:x.h/n, bar='<span class="bar"><i style="width:'+(100*f)+'%"></i></span>';
+    return "<tr><td>"+x.name+"<span>"+x.id+"</span></td><td>"+num(x.q)+"</td>"+(sample?"<td>"+bar+"</td>":"<td>"+num(x.h)+"</td><td>"+num(f*100,2)+" % "+bar+"</td><td>"+wilson(x.h,n).map(w=>num(w*100,2)).join(" – ")+" %</td><td>"+x.lo+" – "+x.hi+"</td>")+"<td>"+num(x.q/n,3)+"</td><td>"+num(x.q/(5*n),3)+"</td></tr>";
+  }).join("")+"</tbody>";
+  $("empty").hidden=matches.length>0&&matches.length<=1000;
+  $("empty").textContent=!n?"Noch keine Öffnungen. Füge über „OR1-Codes einlesen“ deinen ersten Export hinzu.":matches.length>1000?"Es werden die ersten 1.000 Zeilen angezeigt. Grenz die Suche ein oder exportiere alle Werte.":"Keine passenden Items.";
+  $("backup").disabled=!sources.size;$("csv").disabled=!n;$("chart").scrollTop=0;
+}
+function download(title,text,type){
+  const u=URL.createObjectURL(new Blob([text],{type})),a=document.createElement("a");
+  a.href=u;a.download=title;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+}
+$("sample").onclick=()=>choose(true);
+$("own").onclick=()=>choose(false);
+$("type").onchange=$("sort").onchange=$("filter").oninput=render;
+$("load").onclick=()=>{choose(false);$("upload").hidden=false;$("code").focus()};
+$("close").onclick=()=>$("upload").hidden=true;
+$("read").onclick=()=>ingest($("code").value);
+$("fileOpen").onclick=()=>$("file").click();
+$("file").onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{if(file.size>125000000)throw Error();ingest(await file.text())}
+  catch{$("status").textContent="Datei nicht lesbar oder größer als 125 MB."}
+  e.target.value="";
+};
+$("backup").onclick=()=>download("OmniBox-OR1-Bestand.txt",Array.from(sources.values(),p=>p.s).join("\n"),"text/plain");
+$("csv").onclick=()=>{
+  const {rows,n}=view,kind=sample?"Studie":({"A":"272151","B":"293714","":"Beide"})[$("type").value];
+  const fmt=x=>x.toFixed(6).replace(".",",");
+  const lines=rows.map(x=>[kind,n,x.id,x.name,x.q,x.h??"",sample?"":fmt(x.h*100/n),fmt(x.q/n),fmt(x.q/(5*n)),x.lo??"",x.hi??""].join(";"));
+  download("RealSupplyCrate-"+kind+".csv","\ufeffAuswahl;Kisten;ID;Name;Stueck;Treffer;Prozent;JeKiste;JeReal;Min;Max\r\n"+lines.join("\r\n"),"text/csv;charset=utf-8");
+};
+choose(true);
+</script>
+</body></html>
